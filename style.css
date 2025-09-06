@@ -1,0 +1,255 @@
+:root {
+  --gray-100: hsl(210, 46%, 95%);
+  --gray-200: hsl(212, 23%, 69%);
+  --gray-500: hsl(214, 17%, 51%);
+  --gray-900: hsl(217, 19%, 35%);
+
+  --fs-body: 1.3rem;
+  --ff-base: "Manrope", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  background-color: var(--gray-100);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: var(--fs-body);
+  font-family: var(--ff-base);
+}
+
+.article {
+  width: min(75rem, 100% - 4rem);
+  display: flex;
+  background-color: white;
+  border-radius: 1rem;
+}
+
+.article__image {
+  width: 40%;
+}
+
+.article__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1rem 0 0 1rem;
+  object-position: left;
+}
+
+.article-text-content {
+  width: 60%;
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.flex-row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  height: 8rem;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.author__img {
+  aspect-ratio: 1/1;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.author__name {
+  color: var(--gray-900);
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.article__date {
+  color: var(--gray-200);
+}
+
+.article__heading {
+  color: var(--gray-900);
+  font-size: 2rem;
+}
+
+.article__description {
+  color: var(--gray-500);
+  font-weight: 500;
+}
+
+.share {
+  margin-inline-start: auto;
+  position: relative;
+}
+
+.share-btn {
+  background-color: var(--gray-100);
+  border-radius: 50%;
+  width: 4rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+.share__pop-up {
+  display: flex;
+  visibility: hidden;
+  position: absolute;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  background-color: var(--gray-900);
+  padding: 1.5rem 3rem;
+  border-radius: 1rem;
+  top: -7.5rem;
+  left: 50%;
+  opacity: 0;
+  transform: translate(-50%);
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  box-shadow: 0 1rem 5rem rgba(0, 0, 0, 0.2);
+}
+
+.share__pop-up a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.share__pop-up::before {
+  position: absolute;
+  content: "";
+  border-width: 1rem;
+  bottom: -2rem;
+  border-style: solid;
+  border-color: #49556b transparent transparent transparent;
+}
+
+.share__pop-up span {
+  color: var(--gray-200);
+  text-transform: uppercase;
+  letter-spacing: 0.5rem;
+}
+
+.share-btn.active {
+  background-color: var(--gray-500);
+}
+
+.share__pop-up:has(+ .share-btn.active) {
+  visibility: visible;
+  opacity: 1;
+}
+
+.share-btn.active svg path {
+  fill: var(--gray-100);
+}
+
+@media (max-width: 980px) {
+  .article {
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .article__image {
+    width: unset;
+  }
+
+  .article__image img {
+    border-radius: unset;
+  }
+
+  .article-text-content {
+    padding: unset;
+    width: unset;
+  }
+
+  .flex-row {
+  padding: 4rem;
+}
+
+  .flex-row.active {
+    background-color: var(--gray-900);
+  }
+
+  .flex-row.active .author {
+    display: none;
+  }
+
+  .flex-row.active svg path {
+  fill: var(--gray-100);
+}
+
+ .flex-row.active .share-btn{
+  background-color: var(--gray-500);
+  flex-shrink: 0;
+ }
+
+  .share__pop-up {
+    display: none;
+    visibility: hidden;
+    position: static;
+    opacity: 1;
+    transform: unset;
+    background-color: unset;
+    padding: unset;
+    background-color: unset;
+    box-shadow: none;
+  }
+
+  .flex-row.active .share__pop-up {
+    visibility: visible;
+    display: flex;
+  }
+
+  .flex-row.active .share__pop-up::before {
+    content: none;
+  }
+
+  .flex-row.active .share {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background-color: var(--gray-900);
+    margin: unset;
+    width: 100%;
+  }
+
+  .article__heading,
+  .article__description {
+    padding-inline: 4rem;
+  }
+
+  .article-text-content {
+    padding-block-start: 4rem;
+  }
+}
